@@ -9,6 +9,8 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Oslo"
+    cooldown:
+      default-days: 7
     groups:
       security-updates:
         applies-to: security-updates
@@ -42,3 +44,5 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Oslo"
+    cooldown:
+      default-days: 7
