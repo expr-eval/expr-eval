@@ -18,7 +18,10 @@ jobs:
       - name: Approve PR
         if: >-
           steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          (steps.metadata.outputs.package-ecosystem == 'github_actions' &&
+           (startsWith(steps.metadata.outputs.dependency-names, 'actions/') ||
+            startsWith(steps.metadata.outputs.dependency-names, 'dependabot/')))
         run: gh pr review --approve "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
@@ -27,7 +30,10 @@ jobs:
       - name: Enable auto-merge
         if: >-
           steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          (steps.metadata.outputs.package-ecosystem == 'github_actions' &&
+           (startsWith(steps.metadata.outputs.dependency-names, 'actions/') ||
+            startsWith(steps.metadata.outputs.dependency-names, 'dependabot/')))
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
